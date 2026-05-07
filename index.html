@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- SEO & App-Like Meta Tags -->
+    <title>UZI Collections | Kigali Fashion House</title>
+    <meta name="description" content="UZI Collections - Kigali's premier luxury fashion house. Merging traditional batik fabrics with modern dynamic designs for global bespoke tailoring.">
+    <meta name="keywords" content="Kigali Fashion, Rwanda Fashion, UZI Collections, Bespoke Tailoring, Batik Jacket, African Fashion">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJ3F9DE8K2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-DJ3F9DE8K2');
+    </script>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for minimal icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+
+    <style>
+        body {
+            font-family: 'Jost', sans-serif;
+            background-color: #f4f4f6;
+            overflow-x: hidden;
+            color: #1a1a1a;
+            -webkit-tap-highlight-color: transparent; /* App-like tap experience */
+        }
+
+        /* High-end grid background */
+        .bg-grid {
+            background-image: 
+                linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-position: center center;
+        }
+
+        /* Smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f4f4f6; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Hide scrollbar for horizontal galleries */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom utility classes */
+        .tracking-widest-extra {
+            letter-spacing: 0.25em;
+        }
+        
+        .img-zoom-hover img {
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: transform;
+        }
+        .img-zoom-hover:hover img {
+            transform: scale(1.06);
+        }
+
+        /* Header Scroll State Transition */
+        header {
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .header-scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* ── Mobile Menu ── */
+        #mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            z-index: 180;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5rem;
+            transform: translateY(-100%);
+            transition: transform 0.6s cubic-bezier(0.77,0,0.175,1);
+        }
+        #mobile-menu.open { transform: translateY(0); }
+
+        /* ── Modal ── */
+        #fitting-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        #fitting-modal.open { opacity: 1; pointer-events: all; }
+        #fitting-modal .modal-bg {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(6px);
+        }
+        #fitting-modal .modal-box {
+            position: relative;
+            background: #fff;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 480px;
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        #fitting-modal.open .modal-box { 
+            transform: translateY(0) scale(1); 
+        }
+        
+        .modal-input {
+            width: 100%;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 0.85rem 1rem;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s ease;
+            background: #f9fafb;
+        }
+        .modal-input:focus { 
+            border-color: #1a1a1a; 
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-black selection:text-white">
+
+    <!-- Fixed Navigation Header -->
+    <header id="main-header" class="fixed top-0 left-0 w-full px-6 md:px-16 py-6 md:py-8 flex justify-between items-center z-50 nav-reveal opacity-0 text-black">
+        
+        <!-- Logo & Name Container -->
+        <div class="flex items-center gap-3 cursor-pointer group" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <!-- filter invert mix-blend-multiply makes the black bg transparent and the white logo text black -->
+            <img src="30.jfif" alt="UZI Collections Logo" class="h-6 md:h-8 w-auto object-contain invert mix-blend-multiply transition-transform group-hover:scale-105 duration-300">
+            <span class="font-bold text-xl md:text-2xl tracking-widest uppercase mt-1">UZI</span>
+        </div>
+        
+        <nav class="absolute left-1/2 -translate-x-1/2 hidden md:flex space-x-16 text-[10px] font-bold tracking-widest-extra uppercase">
+            <a href="#about" class="smooth-scroll hover:text-gray-500 transition-colors">House</a>
+            <a href="#services" class="smooth-scroll hover:text-gray-500 transition-colors">Bespoke</a>
+            <a href="#shop" class="smooth-scroll hover:text-gray-500 transition-colors">Collections</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+            <!-- CTA Button -->
+            <button onclick="openFittingModal()" class="hidden md:flex bg-black text-white px-7 py-2.5 rounded-full text-[10px] font-bold tracking-widest uppercase hover:bg-gray-800 transition-all hover:shadow-lg transform hover:-translate-y-0.5">
+                Book Fitting
+            </button>
+            
+            <!-- Hamburger (mobile only) -->
+            <button id="hamburger" onclick="toggleMobileMenu()" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menu">
+                <span class="hamburger-line block h-[2px] w-6 bg-black transition-all duration-300"></span>
+                <span class="hamburger-line block h-[2px] w-6 bg-black transition-all duration-300"></span>
+                <span class="hamburger-line block h-[2px] w-6 bg-black transition-all duration-300"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" role="dialog" aria-label="Navigation">
+        <div class="flex flex-col items-center gap-3 mb-8">
+            <img src="30.jfif" alt="UZI Collections Logo" class="h-12 w-auto object-contain invert mix-blend-multiply">
+            <span class="font-bold text-3xl tracking-widest uppercase text-black">UZI</span>
+        </div>
+        <a href="#about"    class="smooth-scroll text-2xl font-light tracking-widest uppercase" onclick="closeMobileMenu()">House</a>
+        <a href="#services" class="smooth-scroll text-2xl font-light tracking-widest uppercase" onclick="closeMobileMenu()">Bespoke</a>
+        <a href="#shop"     class="smooth-scroll text-2xl font-light tracking-widest uppercase" onclick="closeMobileMenu()">Collections</a>
+        <button onclick="openFittingModal(); closeMobileMenu();" class="mt-6 bg-black text-white px-10 py-3.5 rounded-full text-xs uppercase tracking-widest font-semibold w-[80%] max-w-[300px]">Book a Fitting</button>
+        <button onclick="closeMobileMenu()" class="absolute top-6 right-6 text-2xl text-gray-400 hover:text-black transition-colors p-2"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Main Scrolling Container -->
+    <main id="smooth-wrapper">
+        <div id="smooth-content">
+
+            <!-- SECTION 1: Product Showcase Hero -->
+            <section class="hero-section relative h-screen w-full bg-grid overflow-hidden">
+                <div class="hero-inner absolute inset-0 w-full h-full flex items-center justify-center">
+                    
+                    <!-- Center Element: The Expanding Circle (Responsive sizes) -->
+                    <div class="absolute inset-0 flex items-center justify-center z-0">
+                        <div class="center-circle w-[80vw] h-[80vw] md:w-[28rem] md:h-[28rem] bg-white rounded-full shadow-2xl"></div>
+                    </div>
+
+                    <!-- Center Element: The Model Image -->
+                    <div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+                        <img src="20.jfif" 
+                             alt="Zuba Collection Batik Jacket" 
+                             fetchpriority="high"
+                             class="model-img h-[50vh] md:h-[65vh] w-[85vw] md:w-[auto] object-cover rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
+                    </div>
+
+                    <!-- Left Content: Title & Price -->
+                    <div class="absolute left-6 md:left-24 top-[15%] md:top-auto z-20 w-full max-w-sm hero-left">
+                        <div class="overflow-hidden mb-2 md:mb-4">
+                            <div class="text-[10px] font-bold tracking-widest uppercase text-gray-500 hero-subtitle">Made in Rwanda</div>
+                        </div>
+                        
+                        <h1 class="text-[2.5rem] md:text-[3.5rem] font-light leading-[1.1] mb-4 md:mb-6 text-gray-900 bg-white/80 backdrop-blur-md p-4 md:p-4 rounded-xl inline-block shadow-sm">
+                            <div class="overflow-hidden"><div class="hero-title-line">The Zuba</div></div>
+                            <div class="overflow-hidden"><div class="hero-title-line">Batik Jacket</div></div>
+                        </h1>
+                        
+                        <div class="overflow-hidden">
+                            <p class="text-2xl md:text-4xl font-light text-gray-800 bg-white/80 backdrop-blur-md px-4 py-2 rounded-xl inline-block shadow-sm hero-price">$245</p>
+                        </div>
+                        
+                        <!-- Navigation Lines (Hidden on small mobile for clean space) -->
+                        <div class="hidden md:flex mt-16 gap-3 items-center hero-nav-lines">
+                            <div class="h-[3px] w-12 bg-black rounded-full"></div>
+                            <div class="h-[2px] w-8 bg-gray-300 rounded-full hover:bg-gray-400 cursor-pointer transition-colors"></div>
+                            <div class="h-[2px] w-8 bg-gray-300 rounded-full hover:bg-gray-400 cursor-pointer transition-colors"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right Content: Details & Socials -->
+                    <div class="hidden md:block absolute right-32 z-20 w-32 hero-right">
+                        <div class="space-y-10 text-[11px] tracking-wide bg-white/80 backdrop-blur-md p-6 rounded-xl shadow-sm">
+                            <div class="hero-right-item">
+                                <p class="text-gray-500 mb-1 uppercase tracking-widest-extra">Fabric</p>
+                                <p class="font-medium">Traditional Batik & Denim</p>
+                            </div>
+                            <div class="hero-right-item">
+                                <p class="text-gray-500 mb-1 uppercase tracking-widest-extra">Wearing</p>
+                                <p class="font-medium">Bespoke Fit</p>
+                            </div>
+                            <div class="hero-right-item">
+                                <p class="text-gray-500 mb-1 uppercase tracking-widest-extra">Origin</p>
+                                <p class="font-medium">Kigali, Rwanda</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vertical Social Icons (Far Right) -->
+                    <div class="hidden lg:flex absolute right-12 top-1/2 -translate-y-1/2 flex-col gap-8 z-20 text-gray-400 text-sm hero-socials">
+                        <a href="#" class="hover:text-black transition-colors transform hover:scale-110 p-2"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="hover:text-black transition-colors transform hover:scale-110 p-2"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="hover:text-black transition-colors transform hover:scale-110 p-2"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+
+                    <!-- Floating Action Button (Bottom Right/Center mobile) -->
+                    <div class="absolute bottom-10 right-6 md:right-12 z-20 hero-fab">
+                        <button onclick="scrollToNext()" class="w-12 h-12 md:w-14 md:h-14 bg-black text-white rounded-full flex items-center justify-center text-lg md:text-xl hover:bg-gray-800 transition-all hover:scale-110 shadow-xl shadow-black/20" aria-label="Scroll to next section">
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION 2: House Identity (About) -->
+            <section id="about" class="dossier-section relative w-full bg-white z-10 px-6 md:px-24 pt-24 md:pt-32 pb-20 md:pb-24 flex flex-col justify-center overflow-hidden shadow-[0_-20px_50px_rgba(0,0,0,0.05)]">
+                <div class="max-w-6xl mx-auto w-full">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
+                        <div class="space-y-6 md:space-y-8 reveal-up">
+                            <div class="inline-block px-4 py-1.5 border border-black rounded-full text-[10px] font-bold tracking-widest uppercase mb-2">
+                                The House of UZI
+                            </div>
+                            <h2 class="text-3xl md:text-5xl font-light leading-tight text-gray-900">
+                                Merging traditional <br class="hidden md:block"><span class="font-medium">batik fabrics</span> with modern dynamic designs.
+                            </h2>
+                            <p class="text-gray-500 leading-relaxed font-light text-base md:text-lg">
+                                Founded in 2015 by Nathalie Mukahigiro and Umutoni, UZI Collections is a prominent, Kigali-based "Made in Rwanda" fashion house. We carve a unique niche by crafting high-quality, comfortable, and vibrant clothing that transcends borders.
+                            </p>
+
+                            <div class="pt-4 md:pt-6">
+                                <blockquote class="text-sm italic font-light text-gray-800 border-l-2 border-gray-300 pl-4 md:pl-5 mb-4">
+                                    "I wear only black, and UZI Collections was able to create shirts that match my personality and taste. That is really creative, dynamic and flexible."
+                                    <span class="block text-xs font-medium not-italic mt-3 text-gray-400 uppercase tracking-wide">— Client Interview, Local Media</span>
+                                </blockquote>
+                            </div>
+                        </div>
+
+                        <div class="reveal-up relative mt-8 md:mt-0">
+                            <div class="aspect-square bg-gray-100 rounded-2xl overflow-hidden relative shadow-xl md:shadow-2xl">
+                                <img src="15.jfif" alt="UZI Collections Kigali Founders Vision" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black/5 hover:bg-transparent transition-colors duration-500"></div>
+                            </div>
+                            <div class="absolute -bottom-6 -left-6 md:-bottom-10 md:-left-10 bg-white p-6 md:p-8 rounded-2xl shadow-xl max-w-[85%] md:max-w-sm border border-gray-100 hidden sm:block">
+                                <div class="flex items-center gap-2 mb-3 text-yellow-400 text-sm">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                                    <span class="text-black font-medium text-xs ml-2">4.3 Google Rating</span>
+                                </div>
+                                <blockquote class="text-sm italic font-light text-gray-800">
+                                    "The men's clothing is innovative and sharp. Once you find it, it's worth the effort."
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Services & Offerings -->
+            <section id="services" class="relative w-full bg-white z-10 px-6 md:px-24 py-20 md:py-24">
+                <div class="max-w-6xl mx-auto w-full">
+                    <div class="text-center mb-16 md:mb-20 reveal-up">
+                        <h2 class="text-3xl md:text-4xl font-light text-gray-900">Service Portfolio</h2>
+                        <p class="text-gray-500 mt-3 md:mt-4 text-xs md:text-sm tracking-wide uppercase">Beyond off-the-rack retail, an elevated personalized fashion experience.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-gray-50 p-6 md:p-8 rounded-2xl hover:shadow-xl transition-all duration-500 hover:-translate-y-1 md:hover:-translate-y-2 reveal-up border border-gray-100 group">
+                            <div class="w-10 h-10 md:w-12 md:h-12 bg-black text-white rounded-full flex items-center justify-center mb-5 md:mb-6 transform group-hover:scale-110 transition-transform duration-500">
+                                <i class="fa-solid fa-scissors text-sm"></i>
+                            </div>
+                            <h3 class="text-lg font-medium mb-2 md:mb-3">Bespoke Tailoring</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed mb-2">
+                                We customize sizing and intricate details based on exact client requirements, an offering highly valued in the luxury local market.
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-50 p-6 md:p-8 rounded-2xl hover:shadow-xl transition-all duration-500 hover:-translate-y-1 md:hover:-translate-y-2 reveal-up border border-gray-100 group" style="transition-delay: 100ms;">
+                            <div class="w-10 h-10 md:w-12 md:h-12 bg-black text-white rounded-full flex items-center justify-center mb-5 md:mb-6 transform group-hover:scale-110 transition-transform duration-500">
+                                <i class="fa-solid fa-laptop-code text-sm"></i>
+                            </div>
+                            <h3 class="text-lg font-medium mb-2 md:mb-3">Digital Consultations</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed mb-2">
+                                A VIP digital experience. Input measurements, request color variations, and book in-person or virtual fittings seamlessly.
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-50 p-6 md:p-8 rounded-2xl hover:shadow-xl transition-all duration-500 hover:-translate-y-1 md:hover:-translate-y-2 reveal-up border border-gray-100 group" style="transition-delay: 200ms;">
+                            <div class="w-10 h-10 md:w-12 md:h-12 bg-black text-white rounded-full flex items-center justify-center mb-5 md:mb-6 transform group-hover:scale-110 transition-transform duration-500">
+                                <i class="fa-solid fa-earth-americas text-sm"></i>
+                            </div>
+                            <h3 class="text-lg font-medium mb-2 md:mb-3">Global Exportation</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed mb-2">
+                                Transforming our boutique into a global hub. Secure frameworks allow diaspora and international buyers to acquire our pieces.
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-50 p-6 md:p-8 rounded-2xl hover:shadow-xl transition-all duration-500 hover:-translate-y-1 md:hover:-translate-y-2 reveal-up border border-gray-100 group" style="transition-delay: 300ms;">
+                            <div class="w-10 h-10 md:w-12 md:h-12 bg-black text-white rounded-full flex items-center justify-center mb-5 md:mb-6 transform group-hover:scale-110 transition-transform duration-500">
+                                <i class="fa-solid fa-camera-retro text-sm"></i>
+                            </div>
+                            <h3 class="text-lg font-medium mb-2 md:mb-3">Editorial Aesthetics</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed mb-2">
+                                Showcasing the intricate details of our batik fabrics and stitching in flawless, ultra-high-definition digital standards.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Shop / Ready to Sell -->
+            <section id="shop" class="relative w-full bg-gray-50 z-10 px-6 md:px-24 py-24 md:py-32">
+                <div class="max-w-7xl mx-auto w-full">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 md:mb-16 reveal-up gap-4">
+                        <div>
+                            <div class="inline-block px-4 py-1.5 border border-black rounded-full text-[10px] font-bold tracking-widest uppercase mb-3 md:mb-4">
+                                Curated Archive
+                            </div>
+                            <h2 class="text-3xl md:text-4xl font-light text-gray-900">Explore Collections</h2>
+                        </div>
+                        <a href="#" class="inline-block text-[10px] md:text-xs font-bold tracking-widest uppercase border-b border-black pb-1 hover:text-gray-500 hover:border-gray-500 transition-colors">View Complete Archive</a>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10">
+                        <!-- Product Template -->
+                        <div class="group cursor-pointer reveal-up bg-white p-4 md:p-5 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100">
+                            <div class="bg-gray-200 aspect-[3/4] rounded-xl overflow-hidden mb-4 md:mb-6 relative img-zoom-hover">
+                                <img src="12.jfif" alt="'Lili' Dress Collection" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                                <div class="absolute top-3 left-3 md:top-4 md:left-4 bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-wider text-black">Iconic Line</div>
+                            </div>
+                            <h3 class="text-lg md:text-xl font-medium px-2 text-gray-900 truncate">'Lili' Dress Collection</h3>
+                            <p class="text-gray-500 text-xs md:text-sm mb-4 px-2">Vibrant Women's Wear</p>
+                            <div class="flex justify-between items-center px-2 pb-1">
+                                <span class="font-light text-lg md:text-xl text-gray-900">$280</span>
+                                <button onclick="openFittingModal()" class="bg-black text-white px-4 py-2 md:px-5 md:py-2.5 rounded-full text-[9px] md:text-[10px] uppercase tracking-widest font-semibold hover:bg-gray-800 transition-colors">Inquire</button>
+                            </div>
+                        </div>
+
+                        <!-- Product 2 -->
+                        <div class="group cursor-pointer reveal-up bg-white p-4 md:p-5 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100">
+                            <div class="bg-gray-200 aspect-[3/4] rounded-xl overflow-hidden mb-4 md:mb-6 relative img-zoom-hover">
+                                <img src="13.jfif" alt="Innovative Men's Tailoring" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="text-lg md:text-xl font-medium px-2 text-gray-900 truncate">Innovative Tailoring</h3>
+                            <p class="text-gray-500 text-xs md:text-sm mb-4 px-2">Sharp & Bespoke Focus</p>
+                            <div class="flex justify-between items-center px-2 pb-1">
+                                <span class="font-light text-lg md:text-xl text-gray-900">$185</span>
+                                <button onclick="openFittingModal()" class="bg-black text-white px-4 py-2 md:px-5 md:py-2.5 rounded-full text-[9px] md:text-[10px] uppercase tracking-widest font-semibold hover:bg-gray-800 transition-colors">Book</button>
+                            </div>
+                        </div>
+
+                        <!-- Product 3 -->
+                        <div class="group cursor-pointer reveal-up bg-white p-4 md:p-5 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100">
+                            <div class="bg-gray-200 aspect-[3/4] rounded-xl overflow-hidden mb-4 md:mb-6 relative img-zoom-hover">
+                                <img src="14.jfif" alt="Runway Archive" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="text-lg md:text-xl font-medium px-2 text-gray-900 truncate">Runway Archive</h3>
+                            <p class="text-gray-500 text-xs md:text-sm mb-4 px-2">Kigali Fashion Week Pieces</p>
+                            <div class="flex justify-between items-center px-2 pb-1">
+                                <span class="font-light text-lg md:text-xl text-gray-900">$450</span>
+                                <button onclick="openFittingModal()" class="bg-black text-white px-4 py-2 md:px-5 md:py-2.5 rounded-full text-[9px] md:text-[10px] uppercase tracking-widest font-semibold hover:bg-gray-800 transition-colors">Inquire</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Product 4 -->
+                        <div class="group cursor-pointer reveal-up bg-white p-4 md:p-5 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100">
+                            <div class="bg-gray-200 aspect-[3/4] rounded-xl overflow-hidden mb-4 md:mb-6 relative img-zoom-hover">
+                                <img src="16.jfif" alt="Mustard Batik Trim Shirt" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                                <div class="absolute top-3 left-3 md:top-4 md:left-4 bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-wider text-black">New</div>
+                            </div>
+                            <h3 class="text-lg md:text-xl font-medium px-2 text-gray-900 truncate">Mustard Batik Trim</h3>
+                            <p class="text-gray-500 text-xs md:text-sm mb-4 px-2">Men's Bespoke Shirts</p>
+                            <div class="flex justify-between items-center px-2 pb-1">
+                                <span class="font-light text-lg md:text-xl text-gray-900">$120</span>
+                                <button onclick="openFittingModal()" class="bg-black text-white px-4 py-2 md:px-5 md:py-2.5 rounded-full text-[9px] md:text-[10px] uppercase tracking-widest font-semibold hover:bg-gray-800 transition-colors">Inquire</button>
+                            </div>
+                        </div>
+
+                        <!-- Product 5 -->
+                        <div class="group cursor-pointer reveal-up bg-white p-4 md:p-5 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100">
+                            <div class="bg-gray-200 aspect-[3/4] rounded-xl overflow-hidden mb-4 md:mb-6 relative img-zoom-hover">
+                                <img src="17.jfif" alt="Navy Pocket Detail Shirt" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="text-lg md:text-xl font-medium px-2 text-gray-900 truncate">Navy Pocket Detail</h3>
+                            <p class="text-gray-500 text-xs md:text-sm mb-4 px-2">Men's Bespoke Shirts</p>
+                            <div class="flex justify-between items-center px-2 pb-1">
+                                <span class="font-light text-lg md:text-xl text-gray-900">$120</span>
+                                <button onclick="openFittingModal()" class="bg-black text-white px-4 py-2 md:px-5 md:py-2.5 rounded-full text-[9px] md:text-[10px] uppercase tracking-widest font-semibold hover:bg-gray-800 transition-colors">Inquire</button>
+                            </div>
+                        </div>
+
+                        <!-- Product 6 -->
+                        <div class="group cursor-pointer reveal-up bg-white p-4 md:p-5 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100">
+                            <div class="bg-gray-200 aspect-[3/4] rounded-xl overflow-hidden mb-4 md:mb-6 relative img-zoom-hover">
+                                <img src="18.jfif" alt="Terracotta Minimalist Shirt" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="text-lg md:text-xl font-medium px-2 text-gray-900 truncate">Terracotta Minimalist</h3>
+                            <p class="text-gray-500 text-xs md:text-sm mb-4 px-2">Men's Bespoke Shirts</p>
+                            <div class="flex justify-between items-center px-2 pb-1">
+                                <span class="font-light text-lg md:text-xl text-gray-900">$135</span>
+                                <button onclick="openFittingModal()" class="bg-black text-white px-4 py-2 md:px-5 md:py-2.5 rounded-full text-[9px] md:text-[10px] uppercase tracking-widest font-semibold hover:bg-gray-800 transition-colors">Inquire</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4.2: Editorial Archive (High-Fidelity Lookbook) -->
+            <section class="relative w-full bg-white z-10 px-6 md:px-24 py-20 md:py-24 border-t border-gray-100">
+                <div class="max-w-7xl mx-auto w-full">
+                    <div class="text-center mb-12 md:mb-16 reveal-up">
+                        <div class="inline-block px-4 py-1.5 border border-black rounded-full text-[10px] font-bold tracking-widest uppercase mb-4">
+                            High-Fidelity Visuals
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-light text-gray-900">Editorial Campaign</h2>
+                        <p class="text-gray-500 mt-3 md:mt-4 text-xs md:text-sm tracking-wide uppercase">Showcasing intricate details in ultra-high-definition.</p>
+                    </div>
+                    
+                    <!-- Masonry / Staggered Grid for high-end feel -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 auto-rows-[150px] md:auto-rows-[300px]">
+                        <div class="col-span-2 md:row-span-2 rounded-xl md:rounded-2xl overflow-hidden reveal-up img-zoom-hover shadow-sm md:shadow-md relative group">
+                            <img src="7.jfif" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="Editorial Visual 1">
+                            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        </div>
+                        <div class="col-span-1 row-span-1 rounded-xl md:rounded-2xl overflow-hidden reveal-up img-zoom-hover shadow-sm md:shadow-md relative group">
+                            <img src="8.jfif" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="Editorial Visual 2">
+                            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        </div>
+                        <div class="col-span-1 row-span-2 rounded-xl md:rounded-2xl overflow-hidden reveal-up img-zoom-hover shadow-sm md:shadow-md relative group">
+                            <img src="9.jfif" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="Editorial Visual 3">
+                            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        </div>
+                        <div class="col-span-1 row-span-1 rounded-xl md:rounded-2xl overflow-hidden reveal-up img-zoom-hover shadow-sm md:shadow-md relative group">
+                            <img src="10.jfif" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="Editorial Visual 4">
+                            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        </div>
+                        <div class="col-span-2 md:row-span-1 rounded-xl md:rounded-2xl overflow-hidden reveal-up img-zoom-hover shadow-sm md:shadow-md relative group">
+                            <img src="11.jfif" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="Editorial Visual 5">
+                            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        </div>
+                        <div class="col-span-1 row-span-1 rounded-xl md:rounded-2xl overflow-hidden reveal-up img-zoom-hover shadow-sm md:shadow-md relative group">
+                            <img src="19.jfif" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="Editorial Visual 6">
+                            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        </div>
+                        <div class="col-span-1 row-span-1 rounded-xl md:rounded-2xl overflow-hidden reveal-up img-zoom-hover shadow-sm md:shadow-md relative group">
+                            <img src="22.jfif" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="Editorial Visual 7">
+                            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4.5: Clientele Lookbook -->
+            <section class="relative w-full bg-gray-50 z-10 py-20 md:py-24 border-t border-gray-100 overflow-hidden">
+                <div class="px-6 md:px-24 mb-10 md:mb-14 reveal-up">
+                    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6">
+                        <div>
+                            <div class="inline-block px-4 py-1.5 border border-black rounded-full text-[10px] font-bold tracking-widest uppercase mb-3 md:mb-4">
+                                VIP Community
+                            </div>
+                            <h2 class="text-3xl md:text-4xl font-light text-gray-900">The Kigali Aesthetic</h2>
+                            <p class="text-gray-500 mt-2 text-xs md:text-sm tracking-wide uppercase">Bespoke fashion tailored for our diverse clientele.</p>
+                        </div>
+                        <button onclick="openFittingModal()" class="text-[10px] md:text-xs uppercase tracking-widest font-bold border-b border-black pb-1 hover:text-gray-500 hover:border-gray-500 transition-colors">Book a Fitting</button>
+                    </div>
+                </div>
+                
+                <!-- Horizontal Scroll of Lifestyle Shots -->
+                <div class="flex gap-4 md:gap-6 px-6 md:px-24 overflow-x-auto pb-8 md:pb-12 snap-x hide-scrollbar reveal-up cursor-grab active:cursor-grabbing">
+                    <img src="27.jfif" loading="lazy" decoding="async" alt="Client Style 1" class="h-64 md:h-96 w-auto object-cover rounded-xl snap-center shadow-md border border-gray-200">
+                    <img src="29.jfif" loading="lazy" decoding="async" alt="Client Style 2" class="h-64 md:h-96 w-auto object-cover rounded-xl snap-center shadow-md border border-gray-200">
+                    <img src="26.jfif" loading="lazy" decoding="async" alt="Client Style 3" class="h-64 md:h-96 w-auto object-cover rounded-xl snap-center shadow-md border border-gray-200">
+                    <img src="25.jfif" loading="lazy" decoding="async" alt="Client Style 4" class="h-64 md:h-96 w-auto object-cover rounded-xl snap-center shadow-md border border-gray-200">
+                    <img src="24.jfif" loading="lazy" decoding="async" alt="Client Style 5" class="h-64 md:h-96 w-auto object-cover rounded-xl snap-center shadow-md border border-gray-200">
+                    <img src="4.jfif" loading="lazy" decoding="async" alt="Client Style 6" class="h-64 md:h-96 w-auto object-cover rounded-xl snap-center shadow-md border border-gray-200">
+                    <img src="5.jfif" loading="lazy" decoding="async" alt="Client Style 7" class="h-64 md:h-96 w-auto object-cover rounded-xl snap-center shadow-md border border-gray-200">
+                    <img src="6.jfif" loading="lazy" decoding="async" alt="Client Style 8" class="h-64 md:h-96 w-auto object-cover rounded-xl snap-center shadow-md border border-gray-200">
+                </div>
+            </section>
+
+            <!-- SECTION 5: Footer -->
+            <footer class="relative w-full bg-white z-10 px-6 md:px-24 py-16 md:py-20 border-t border-gray-100 flex flex-col items-center">
+                <div class="max-w-6xl mx-auto w-full">
+                    
+                    <div class="flex flex-col md:flex-row justify-between items-start reveal-up">
+                        <div class="mb-10 md:mb-0">
+                            <div class="flex items-center gap-3 md:gap-4 mb-2 md:mb-3">
+                                <img src="30.jfif" alt="UZI Collections Logo" class="h-8 md:h-12 w-auto object-contain invert mix-blend-multiply">
+                                <span class="font-bold text-3xl md:text-4xl tracking-widest uppercase text-black mt-1">UZI</span>
+                            </div>
+                            <p class="text-[10px] text-gray-400 font-bold tracking-widest uppercase">Kigali • Rwanda</p>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-10 md:gap-24 text-[11px] text-gray-500 font-medium tracking-widest uppercase">
+                            <div>
+                                <p class="text-black mb-4 md:mb-5 font-bold">Boutique & HQ</p>
+                                <p class="flex items-center hover:text-black transition-colors cursor-pointer"><i class="fa-solid fa-location-dot w-4 mr-2"></i> KK 10 Ave, Kigali</p>
+                                <p class="mt-3 md:mt-4 flex items-center hover:text-black transition-colors cursor-pointer"><i class="fa-solid fa-phone w-4 mr-2"></i> +250 785 686 996</p>
+                            </div>
+                            <div>
+                                <p class="text-black mb-4 md:mb-5 font-bold">Operating Hours</p>
+                                <p class="flex items-center"><i class="fa-regular fa-clock w-4 mr-2"></i> Mon-Fri: 9am - 7pm</p>
+                                <p class="mt-3 md:mt-4 flex items-center"><i class="fa-regular fa-clock w-4 mr-2"></i> Sun: 10am - 5pm</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-16 md:mt-20 pt-8 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center text-[9px] md:text-[10px] text-gray-400 font-bold uppercase tracking-widest gap-4 md:gap-6 reveal-up">
+                        <p>&copy; 2026 UZI Collections. All rights reserved.</p>
+                        <div class="space-x-6 md:space-x-8">
+                            <a href="#" class="hover:text-black transition-colors p-2">Instagram</a>
+                            <a href="#" class="hover:text-black transition-colors p-2">Facebook</a>
+                            <a href="#" class="hover:text-black transition-colors p-2">Twitter</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- Fitting / Inquiry Modal -->
+    <div id="fitting-modal" role="dialog" aria-label="Book a Fitting">
+        <div class="modal-bg" onclick="closeFittingModal()"></div>
+        <div class="modal-box mx-4">
+            <div class="flex justify-between items-start mb-5 md:mb-6">
+                <div>
+                    <h3 class="text-xl md:text-2xl font-light text-gray-900">Book a Fitting</h3>
+                    <p class="text-gray-400 text-[10px] md:text-xs mt-1.5 tracking-wide uppercase">Our team will be in touch within 24 hours.</p>
+                </div>
+                <button onclick="closeFittingModal()" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-50 hover:bg-gray-100 text-gray-500 hover:text-black transition-colors"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="fitting-form" class="space-y-4">
+                <input class="modal-input" type="text" placeholder="Full Name" required>
+                <input class="modal-input" type="email" placeholder="Email Address" required>
+                <input class="modal-input" type="tel" placeholder="Phone / WhatsApp (+250...)">
+                <select class="modal-input appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23131313%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[length:10px_10px] bg-[position:right_1rem_center]">
+                    <option value="" disabled selected>Select Service Type</option>
+                    <option>Bespoke Tailoring Consultation</option>
+                    <option>Inquire About Specific Piece</option>
+                    <option>Corporate / Event Wardrobe</option>
+                    <option>General Inquiry</option>
+                </select>
+                <textarea class="modal-input resize-none" rows="3" placeholder="Tell us about your vision (optional)"></textarea>
+                <button onclick="submitFitting()" class="w-full bg-black text-white py-4 rounded-xl text-xs uppercase font-bold tracking-widest hover:bg-gray-800 transition-colors mt-2 shadow-lg shadow-black/10">Submit Request</button>
+            </div>
+            <div id="fitting-success" class="hidden text-center py-8 md:py-10">
+                <div class="w-14 h-14 md:w-16 md:h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-5 md:mb-6 shadow-lg shadow-black/20">
+                    <i class="fa-solid fa-check text-white text-xl"></i>
+                </div>
+                <p class="font-light text-xl md:text-2xl text-gray-900">Request Received!</p>
+                <p class="text-gray-500 text-xs md:text-sm mt-3">We'll reach out within 24 hours to confirm your consultation.</p>
+                <button onclick="closeFittingModal()" class="mt-6 md:mt-8 border border-gray-200 px-8 py-3 rounded-full text-[10px] md:text-xs uppercase font-bold tracking-widest hover:bg-gray-50 transition-colors">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deferred External Scripts for Performance -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Animation & Interaction Logic -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Function to initialize GSAP safely after load
+            const initAnimations = () => {
+                if(typeof gsap === 'undefined') {
+                    setTimeout(initAnimations, 50);
+                    return;
+                }
+                
+                gsap.registerPlugin(ScrollTrigger);
+
+                // High-end timeline loader
+                const initTl = gsap.timeline();
+                
+                setTimeout(() => {
+                    initTl
+                        .fromTo(".center-circle", 
+                            { scale: 0, opacity: 0 }, 
+                            { scale: 1, opacity: 1, duration: 1.5, ease: "expo.out" }
+                        )
+                        .fromTo(".model-img",  
+                            { scale: 1.15, opacity: 0, filter: "blur(15px)" }, 
+                            { scale: 1, opacity: 1, filter: "blur(0px)", duration: 1.8, ease: "expo.out" }, 
+                            "-=1.2"
+                        )
+                        .fromTo(".hero-subtitle", 
+                            { opacity: 0, y: 10 }, 
+                            { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 
+                            "-=1.3"
+                        )
+                        .fromTo(".hero-title-line", 
+                            { y: "110%", rotateZ: 2 }, 
+                            { y: "0%", rotateZ: 0, duration: 1, stagger: 0.1, ease: "power4.out" }, 
+                            "-=1.2"
+                        )
+                        .fromTo(".hero-price, .hero-nav-lines", 
+                            { opacity: 0, x: -20 }, 
+                            { opacity: 1, x: 0, duration: 1, stagger: 0.1, ease: "power3.out" }, 
+                            "-=1"
+                        )
+                        .fromTo(".hero-right-item", 
+                            { opacity: 0, x: 20 }, 
+                            { opacity: 1, x: 0, duration: 1, stagger: 0.1, ease: "power3.out" }, 
+                            "-=1.2"
+                        )
+                        .fromTo(".hero-socials a", 
+                            { opacity: 0, y: 20 }, 
+                            { opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: "power3.out" }, 
+                            "-=1"
+                        )
+                        .to(".nav-reveal", { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, "-=1")
+                        .fromTo(".hero-fab", 
+                            { opacity: 0, scale: 0, rotation: -90 }, 
+                            { opacity: 1, scale: 1, rotation: 0, duration: 1.2, ease: "back.out(1.7)" }, 
+                            "-=0.6"
+                        );
+                }, 100);
+
+                // Interactive 3D Parallax on Mouse Move (Desktop Only)
+                const heroSection = document.querySelector('.hero-section');
+                const modelImg = document.querySelector('.model-img');
+                const centerCircle = document.querySelector('.center-circle');
+
+                if (window.matchMedia("(min-width: 768px)").matches) {
+                    heroSection.addEventListener('mousemove', (e) => {
+                        const xVal = (e.clientX / window.innerWidth - 0.5) * 2;
+                        const yVal = (e.clientY / window.innerHeight - 0.5) * 2;
+                        
+                        gsap.to(modelImg, { x: xVal * 15, y: yVal * 15, duration: 1.5, ease: "power2.out" });
+                        gsap.to(centerCircle, { x: -xVal * 25, y: -yVal * 25, duration: 1.5, ease: "power2.out" });
+                    });
+
+                    heroSection.addEventListener('mouseleave', () => {
+                        gsap.to([modelImg, centerCircle], { x: 0, y: 0, duration: 1.5, ease: "power2.out" });
+                    });
+                }
+
+                // Hero Parallax on Scroll down
+                gsap.to(".hero-inner", {
+                    opacity: 0,
+                    y: -80,
+                    scale: 0.95,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: ".hero-section",
+                        start: "top top",
+                        end: "bottom top",
+                        scrub: true
+                    }
+                });
+
+                // Standard reveal up
+                gsap.utils.toArray('.reveal-up').forEach(el => {
+                    gsap.from(el, {
+                        y: 30, opacity: 0, duration: 0.8, ease: "power3.out",
+                        scrollTrigger: { trigger: el, start: "top 88%" }
+                    });
+                });
+                
+                setTimeout(() => ScrollTrigger.refresh(), 200);
+            };
+
+            // Start animation initializer
+            initAnimations();
+        });
+
+        // ═══════════════════════════════════════════════
+        // 2. HEADER SCROLL STATE
+        // ═══════════════════════════════════════════════
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        }, { passive: true });
+
+        // ═══════════════════════════════════════════════
+        // 3. SMOOTH SCROLL (anchor links)
+        // ═══════════════════════════════════════════════
+        document.querySelectorAll('.smooth-scroll, a[href^="#"]').forEach(link => {
+            link.addEventListener('click', e => {
+                const href = link.getAttribute('href');
+                if (!href || !href.startsWith('#')) return;
+                const target = document.querySelector(href);
+                if (!target) return;
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // ═══════════════════════════════════════════════
+        // 4. FAB: scroll to next section
+        // ═══════════════════════════════════════════════
+        function scrollToNext() {
+            const about = document.getElementById('about');
+            if (about) about.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ═══════════════════════════════════════════════
+        // 5. MOBILE NAV
+        // ═══════════════════════════════════════════════
+        let mobileOpen = false;
+        function toggleMobileMenu() {
+            mobileOpen = !mobileOpen;
+            document.getElementById('mobile-menu').classList.toggle('open', mobileOpen);
+            document.body.style.overflow = mobileOpen ? 'hidden' : '';
+            const lines = document.querySelectorAll('.hamburger-line');
+            if (mobileOpen) {
+                lines[0].style.transform = 'translateY(8px) rotate(45deg)';
+                lines[1].style.opacity = '0';
+                lines[2].style.transform = 'translateY(-8px) rotate(-45deg)';
+            } else {
+                lines.forEach(l => { l.style.transform = ''; l.style.opacity = ''; });
+            }
+        }
+        function closeMobileMenu() {
+            mobileOpen = false;
+            document.getElementById('mobile-menu').classList.remove('open');
+            document.body.style.overflow = '';
+            document.querySelectorAll('.hamburger-line').forEach(l => { l.style.transform = ''; l.style.opacity = ''; });
+        }
+
+        // ═══════════════════════════════════════════════
+        // 6. FITTING MODAL LOGIC
+        // ═══════════════════════════════════════════════
+        function openFittingModal() {
+            document.getElementById('fitting-modal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeFittingModal() {
+            document.getElementById('fitting-modal').classList.remove('open');
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                document.getElementById('fitting-form').classList.remove('hidden');
+                document.getElementById('fitting-success').classList.add('hidden');
+                document.querySelectorAll('.modal-input').forEach(input => input.value = '');
+            }, 400);
+        }
+        function submitFitting() {
+            const inputs = document.querySelectorAll('#fitting-form input[required]');
+            let valid = true;
+            inputs.forEach(i => { if(!i.value) valid = false; });
+            
+            if(valid) {
+                document.getElementById('fitting-form').classList.add('hidden');
+                document.getElementById('fitting-success').classList.remove('hidden');
+            } else {
+                inputs.forEach(i => {
+                    if(!i.value) i.style.borderColor = 'red';
+                    setTimeout(() => i.style.borderColor = '', 2000);
+                });
+            }
+        }
+
+        // ═══════════════════════════════════════════════
+        // 7. DRAG-TO-SCROLL (lookbook gallery)
+        // ═══════════════════════════════════════════════
+        const lookbook = document.querySelector('.hide-scrollbar');
+        if (lookbook) {
+            let isDragging = false, startX, scrollLeft;
+            lookbook.addEventListener('mousedown', e => {
+                isDragging = true;
+                startX = e.pageX - lookbook.offsetLeft;
+                scrollLeft = lookbook.scrollLeft;
+                lookbook.style.cursor = 'grabbing';
+                lookbook.style.userSelect = 'none';
+            });
+            lookbook.addEventListener('mouseleave', () => {
+                isDragging = false;
+                lookbook.style.cursor = 'grab';
+            });
+            lookbook.addEventListener('mouseup', () => {
+                isDragging = false;
+                lookbook.style.cursor = 'grab';
+            });
+            lookbook.addEventListener('mousemove', e => {
+                if (!isDragging) return;
+                e.preventDefault();
+                const x = e.pageX - lookbook.offsetLeft;
+                const walk = (x - startX) * 1.5;
+                lookbook.scrollLeft = scrollLeft - walk;
+            });
+            
+            // Touch support for mobile scrolling horizontally
+            let touchStartX, touchScrollLeft;
+            lookbook.addEventListener('touchstart', e => {
+                touchStartX = e.touches[0].pageX - lookbook.offsetLeft;
+                touchScrollLeft = lookbook.scrollLeft;
+            }, { passive: true });
+            lookbook.addEventListener('touchmove', e => {
+                const x = e.touches[0].pageX - lookbook.offsetLeft;
+                lookbook.scrollLeft = touchScrollLeft - (x - touchStartX) * 1.2;
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
